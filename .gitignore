@@ -1,0 +1,12 @@
+out
+node_modules
+.vscode-test
+*.vsix
+.DS_Store
+coverage
+reports
+test-report.json
+.smarttestgenrc.json
+
+# Sensitive settings (API keys)
+.vscode/smarttestgen.settings.json

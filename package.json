@@ -1,0 +1,277 @@
+{
+  "name": "smarttestgen",
+  "displayName": "SmartTestGen - AI Test Generator & Coverage Manager",
+  "description": "AI-powered test generation, execution, and coverage reporting with SonarQube-like metrics",
+  "version": "1.0.0",
+  "publisher": "smarttestgen",
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Testing",
+    "Programming Languages",
+    "Other"
+  ],
+  "keywords": [
+    "test",
+    "testing",
+    "coverage",
+    "ai",
+    "junit",
+    "jest",
+    "pytest"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "smarttestgen.generateTests",
+        "title": "SmartTestGen: Generate Tests",
+        "icon": "$(beaker)"
+      },
+      {
+        "command": "smarttestgen.runTests",
+        "title": "SmartTestGen: Run All Tests",
+        "icon": "$(run)"
+      },
+      {
+        "command": "smarttestgen.viewCoverage",
+        "title": "SmartTestGen: View Coverage Report",
+        "icon": "$(graph)"
+      },
+      {
+        "command": "smarttestgen.openDashboard",
+        "title": "SmartTestGen: Open Quality Dashboard",
+        "icon": "$(dashboard)"
+      },
+      {
+        "command": "smarttestgen.generateTestsForFile",
+        "title": "Generate Test for This File"
+      },
+      {
+        "command": "smarttestgen.generateMissingTests",
+        "title": "SmartTestGen: Generate Missing Tests",
+        "icon": "$(add)"
+      },
+      {
+        "command": "smarttestgen.refreshCoverage",
+        "title": "Refresh Coverage",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "smarttestgen.showGraph",
+        "title": "SmartTestGen: Show Knowledge Graph",
+        "icon": "$(graph-scatter)"
+      },
+      {
+        "command": "smarttestgen.identifyBlindSpots",
+        "title": "SmartTestGen: Identify Coverage Blind Spots",
+        "icon": "$(search)"
+      },
+      {
+        "command": "smarttestgen.generateRegressionPlan",
+        "title": "SmartTestGen: Generate Regression Plan",
+        "icon": "$(git-compare)"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "smarttestgen.generateTestsForFile",
+          "group": "smarttestgen",
+          "when": "editorLangId == javascript || editorLangId == typescript || editorLangId == python || editorLangId == java"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "smarttestgen.refreshCoverage",
+          "when": "view == smarttestgen.coverageView",
+          "group": "navigation"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "smarttestgen.generateTestsForFile",
+          "when": "false"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "smarttestgen",
+          "title": "SmartTestGen",
+          "icon": "media/sidebar-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "smarttestgen": [
+        {
+          "id": "smarttestgen.coverageView",
+          "name": "Coverage Summary"
+        },
+        {
+          "id": "smarttestgen.suggestionsView",
+          "name": "AI Suggestions"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "SmartTestGen",
+      "properties": {
+        "smarttestgen.aiProvider": {
+          "type": "string",
+          "default": "gemini",
+          "enum": [
+            "openai",
+            "gemini",
+            "local"
+          ],
+          "description": "AI provider for test generation. Gemini is recommended (free tier, excellent quality)"
+        },
+        "smarttestgen.openaiApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "OpenAI API Key for test generation"
+        },
+        "smarttestgen.openaiModel": {
+          "type": "string",
+          "default": "gpt-4o",
+          "enum": [
+            "gpt-4o",
+            "gpt-4o-mini",
+            "gpt-4-turbo",
+            "gpt-4",
+            "gpt-3.5-turbo",
+            "o1-preview",
+            "o1-mini"
+          ],
+          "description": "OpenAI model to use for test generation. Recommended: gpt-4o (best balance), gpt-4o-mini (fastest), o1-preview (most advanced reasoning)"
+        },
+        "smarttestgen.geminiApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Google Gemini API Key for test generation (free tier available)"
+        },
+        "smarttestgen.geminiModel": {
+          "type": "string",
+          "default": "gemini-2.0-flash-exp",
+          "enum": [
+            "gemini-2.0-flash-exp",
+            "gemini-1.5-pro",
+            "gemini-1.5-flash"
+          ],
+          "description": "Gemini model to use. Recommended: gemini-2.0-flash-exp (fastest, best for code)"
+        },
+        "smarttestgen.localModelEndpoint": {
+          "type": "string",
+          "default": "http://localhost:11434",
+          "description": "Local AI model endpoint (Ollama server address)"
+        },
+        "smarttestgen.localModelName": {
+          "type": "string",
+          "default": "deepseek-coder:6.7b",
+          "enum": [
+            "deepseek-coder:6.7b",
+            "deepseek-coder:33b",
+            "qwen2.5-coder:7b",
+            "qwen2.5-coder:14b",
+            "codellama:7b",
+            "codellama:13b",
+            "codellama:34b"
+          ],
+          "description": "Local AI model name (best: deepseek-coder:6.7b or qwen2.5-coder:7b)"
+        },
+        "smarttestgen.coverageThreshold": {
+          "type": "number",
+          "default": 80,
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Minimum coverage percentage threshold"
+        },
+        "smarttestgen.javascript.framework": {
+          "type": "string",
+          "default": "jest",
+          "enum": [
+            "jest",
+            "mocha",
+            "vitest"
+          ],
+          "description": "Preferred JavaScript/TypeScript testing framework"
+        },
+        "smarttestgen.python.framework": {
+          "type": "string",
+          "default": "pytest",
+          "enum": [
+            "pytest",
+            "unittest"
+          ],
+          "description": "Preferred Python testing framework"
+        },
+        "smarttestgen.java.framework": {
+          "type": "string",
+          "default": "junit5",
+          "enum": [
+            "junit5",
+            "junit4",
+            "testng"
+          ],
+          "description": "Preferred Java testing framework"
+        },
+        "smarttestgen.outputDirectory": {
+          "type": "string",
+          "default": "tests",
+          "description": "Output directory for generated test files"
+        },
+        "smarttestgen.reportsDirectory": {
+          "type": "string",
+          "default": "reports",
+          "description": "Directory for coverage and quality reports"
+        },
+        "smarttestgen.generatePerformanceTests": {
+          "type": "boolean",
+          "default": false,
+          "description": "Generate basic performance test stubs"
+        },
+        "smarttestgen.autoRunTests": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically run tests after generation"
+        },
+        "smarttestgen.showCoverageInEditor": {
+          "type": "boolean",
+          "default": true,
+          "description": "Highlight covered/uncovered lines in editor"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/glob": "^8.1.0",
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.80.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "eslint": "^8.0.0",
+    "glob": "^10.0.0",
+    "typescript": "^5.0.0",
+    "@vscode/test-electron": "^2.3.0"
+  },
+  "dependencies": {
+    "axios": "^1.6.0",
+    "fast-xml-parser": "^4.3.0",
+    "lcov-parse": "^1.0.0"
+  }
+}

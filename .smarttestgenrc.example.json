@@ -1,0 +1,21 @@
+{
+  "aiProvider": "openai",
+  "openaiApiKey": "",
+  "openaiModel": "gpt-4",
+  "localModelEndpoint": "http://localhost:11434",
+  "coverageThreshold": 80,
+  "javascript": {
+    "framework": "jest"
+  },
+  "python": {
+    "framework": "pytest"
+  },
+  "java": {
+    "framework": "junit5"
+  },
+  "outputDirectory": "tests",
+  "reportsDirectory": "reports",
+  "generatePerformanceTests": false,
+  "autoRunTests": false,
+  "showCoverageInEditor": true
+}

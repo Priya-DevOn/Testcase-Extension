@@ -1,0 +1,14 @@
+{
+  "smarttestgen.aiProvider": "claude",
+  "smarttestgen.claudeApiKey": "YOUR_CLAUDE_API_KEY_HERE",
+  "smarttestgen.claudeModel": "claude-3-5-sonnet-20241022",
+  "smarttestgen.coverageThreshold": 80,
+  "smarttestgen.javascript.framework": "jest",
+  "smarttestgen.python.framework": "pytest",
+  "smarttestgen.java.framework": "junit5",
+  "smarttestgen.outputDirectory": "tests",
+  "smarttestgen.reportsDirectory": "reports",
+  "smarttestgen.generatePerformanceTests": false,
+  "smarttestgen.autoRunTests": false,
+  "smarttestgen.showCoverageInEditor": true
+}
